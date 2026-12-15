@@ -1,6 +1,7 @@
 import { faqs } from "@/components/Faq";
 import { site, siteUrl } from "@/lib/site";
 import { areas } from "@/lib/areas";
+import { insuranceExclusions, tipGroups } from "@/lib/tips";
 
 /**
  * Content for /llms.txt and /llms-full.txt (https://llmstxt.org).
@@ -74,6 +75,12 @@ const pages = [
     path: "/awards",
     summary:
       "14+ industry awards, including Super Elite Remover 2023 and 2024 and the Removals Ombudsman's Perfect Record Award.",
+  },
+  {
+    title: "Hints & Tips",
+    path: "/hints-and-tips",
+    summary:
+      "Moving house checklist: 15 tips on planning, packing, insurance, utilities, moving day and settling in.",
   },
   {
     title: "Contact Us",
@@ -198,6 +205,18 @@ export function llmsFullTxt(): string {
     "## Awards",
     "",
     "Super Elite Remover 2024; Super Elite Remover 2023; Elite Honours Remover 2022; Ombudsman's Perfect Record Award 2022; Elite Honours Remover 2021; Ombudsman's Perfect Record Award 2021; Elite Plus Remover 2020; Ombudsman's Perfect Record Award 2020; Elite Plus Remover 2019; Excellence Certificate 2017; Remover of the Month 2017; Annual Certification of Excellence 2016; Annual Certification of Excellence 2015; Remover of the Month 2015.",
+    "",
+    "## Moving hints, tips and guidance",
+    "",
+    `Northstar's own advice for a smooth, well-organised move. Page: ${siteUrl}/hints-and-tips`,
+    "",
+    ...tipGroups.flatMap((g) => [
+      `### ${g.eyebrow}: ${g.title}`,
+      "",
+      ...g.tips.map((t) => `- ${t.title}: ${t.body}`),
+      "",
+    ]),
+    `Not covered by Northstar's insurance (customers should pack these themselves and carry them in their own vehicle): ${insuranceExclusions.join("; ")}. The complete list of exclusions is in Northstar's removal Terms & Conditions.`,
     "",
     "## How to get a quote",
     "",

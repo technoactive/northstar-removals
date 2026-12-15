@@ -83,6 +83,7 @@ const pages: {
     images: [a.image],
   })),
   { path: "/about-us", lastModified: PRIME_AREAS }, // team updated
+  { path: "/hints-and-tips", lastModified: PRIME_AREAS }, // page created
   { path: "/reviews", lastModified: LAUNCH },
   {
     path: "/awards",

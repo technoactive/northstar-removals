@@ -110,11 +110,16 @@ nearby-area links, and links from the nav, footer and homepage.
 
 ### 6b. Waiting on client assets (requested 2026-12-15)
 
-- [ ] Awards: updated awards folder → new total replaces "14+" site-wide
+- [ ] Awards: the file received (`All Awards 2022.pdf`) only goes up to
+      2022 and adds nothing to the 14 already on the site; awaiting anything
+      won after 2024 → new total replaces "14+" site-wide
       (`app/page.tsx`, `app/about-us/page.tsx`, `app/awards/page.tsx`,
       `app/international-moves/page.tsx`, `components/PreFooter.tsx`,
       `lib/llms.ts`) and the Awards page is revised
-- [ ] Hints & Tips page from Denis' brochures, linked in the footer
+- [x] Hints & Tips page (`/hints-and-tips`) built from Denis' brochure text
+      (`lib/tips.ts`), linked in the footer — 2026-12-15. Client to confirm
+      the insurance figures (£25k/£50k per load, declare items over £3,000)
+      and where the full removal Terms & Conditions can be read.
 - [ ] About page: Greg Sillett (Sales Manager) bio and photo. Belinda removed
       2026-12-15; the team row switches back to three columns automatically
       when a third member is added.

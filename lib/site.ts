@@ -106,6 +106,7 @@ export const footerHelpLinks = [
   { title: "Packing Service", href: "/packing-service" },
   { title: "Piano Removals", href: "/piano-removals" },
   { title: "Areas We Cover", href: "/areas" },
+  { title: "Hints & Tips", href: "/hints-and-tips" },
   { title: "Reviews", href: "/reviews" },
   { title: "Awards", href: "/awards" },
 ] as const;
