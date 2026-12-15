@@ -76,7 +76,7 @@ the local pack on review count, not website quality.
 
 The main competitor (alexanderremovals.co.uk) gets nearly all of its organic
 traffic from ~50 thin `/areas/*-removals/` pages. We now have a `/areas` hub
-plus 17 area pages driven from `lib/areas.ts`, each with unique local copy
+plus 23 area pages driven from `lib/areas.ts`, each with unique local copy
 (property types, parking suspensions, lift bookings, drive time from the
 Pinner depot), Service + FAQPage + BreadcrumbList schema, genuine reviews,
 nearby-area links, and links from the nav, footer and homepage.
@@ -90,8 +90,16 @@ nearby-area links, and links from the nav, footer and homepage.
       London", "International Removals London", storage copy targets
       Harrow/Pinner; homepage title leads with London, Pinner & Harrow
 - [x] New service pages: `/packing-service`, `/piano-removals`
-- [ ] Add more areas as enquiries show demand (Edgware, Hendon, Rickmansworth,
+- [x] 2026-12-15, client priorities (all HA, all W, SW1, prime areas near
+      HA5): added Rickmansworth & Chorleywood (WD3), Westminster, Belgravia &
+      Knightsbridge (SW1), Mayfair, Marylebone & Paddington (W1/W2/W9),
+      Chelsea & South Kensington (SW3/SW7/SW10), St John's Wood (NW8),
+      Chiswick & Richmond (W4/TW9/TW10). Kensington re-scoped to
+      W8/W10/W11/W14 (+SW5); HA8 Edgware added to the Stanmore page.
+- [ ] Add more areas as enquiries show demand (dedicated Edgware page, Hendon,
       Borehamwood, Amersham) — add an entry to `lib/areas.ts`, nothing else
+- [ ] Commercial and Storage hub pages — number to be agreed in the updated
+      proposal
 - [ ] Submit the updated sitemap in Search Console after deploy
 
 ### 6. Analytics (consent-gated)
@@ -99,6 +107,17 @@ nearby-area links, and links from the nav, footer and homepage.
 - [ ] Add GA4 or Plausible, loaded only after cookie-banner acceptance
 - [ ] Track quote-form submissions and phone-number taps as conversions
 - [ ] Update the cookie policy to list the analytics cookies
+
+### 6b. Waiting on client assets (requested 2026-12-15)
+
+- [ ] Awards: updated awards folder → new total replaces "14+" site-wide
+      (`app/page.tsx`, `app/about-us/page.tsx`, `app/awards/page.tsx`,
+      `app/international-moves/page.tsx`, `components/PreFooter.tsx`,
+      `lib/llms.ts`) and the Awards page is revised
+- [ ] Hints & Tips page from Denis' brochures, linked in the footer
+- [ ] About page: Greg Sillett (Sales Manager) bio and photo. Belinda removed
+      2026-12-15; the team row switches back to three columns automatically
+      when a third member is added.
 
 ## Phase 3 — Ongoing growth
 

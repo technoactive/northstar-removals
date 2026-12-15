@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 /* ───────────────────────────── Content ───────────────────────────── */
 
 const stats = [
-  { value: "20", label: "Years of experience" },
+  { value: "20+", label: "Years of experience" },
   { value: "14+", label: "Industry awards" },
   { value: "90%", label: "Repeat customers & referrals" },
   { value: "1,200+", label: "Verified reviews" },
@@ -89,7 +89,7 @@ const timeline = [
   },
   {
     year: "Today",
-    title: "20 years in",
+    title: "Over 20 years in",
     text: "Still family-run from Pinner, moving homes and businesses across London, the UK and worldwide, with 1,200+ verified reviews behind us.",
   },
 ];
@@ -160,18 +160,6 @@ const directors: Member[] = [
 ];
 
 const team: Member[] = [
-  {
-    name: "Belinda Fry",
-    role: "Commercial Manager",
-    image: "/images/team-belinda.jpg",
-    summary:
-      "More than 15 years in removals and relocation. Belinda manages commercial moves end to end, from the first survey to the last desk being set up.",
-    bio: [
-      "With over 15 years of experience in the removals and relocation industry, Belinda Fry is the Commercial Manager at Northstar Removals, a trusted family-run business based in London. Belinda brings a wealth of knowledge and a personal touch to every commercial move, ensuring seamless, efficient relocations for businesses of all sizes.",
-      "Under her leadership, Northstar Removals has become a go-to partner for international, domestic, and commercial relocations. Whether you're relocating offices across the city or setting up an international operation, Belinda's hands-on approach guarantees that every detail is meticulously managed from start to finish.",
-      "Her extensive experience in both the logistical and customer service aspects of removals means that Northstar Removals consistently exceeds expectations, offering tailored solutions to meet the specific needs of each client.",
-    ],
-  },
   {
     name: "Paulina Ruszkowska",
     role: "Office Manager",
@@ -347,7 +335,7 @@ export default function AboutUs() {
                 what you&rsquo;ll charge before you start.
               </p>
               <p>
-                Twenty years on, Northstar Removals &amp; Storage is still run
+                More than twenty years on, Northstar Removals &amp; Storage is still run
                 from Pinner by the people who built it. We&rsquo;ve grown into
                 commercial, international and long-distance relocations and a
                 network of secure storage facilities, but the family-business
@@ -462,7 +450,7 @@ export default function AboutUs() {
       {/* ── Timeline ── */}
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:py-20">
-          <SectionTitle eyebrow="Our journey" title="20 years in the making" />
+          <SectionTitle eyebrow="Our journey" title="Over 20 years in the making" />
           <ol className="relative mt-12 grid gap-10 lg:grid-cols-5 lg:gap-6">
             {/* connector: vertical on mobile, horizontal on desktop */}
             <div
@@ -550,7 +538,11 @@ export default function AboutUs() {
           </div>
 
           {/* Team */}
-          <div className="mt-6 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={`mt-6 grid items-start gap-6 sm:grid-cols-2 ${
+              team.length % 3 === 0 ? "lg:grid-cols-3" : "mx-auto max-w-4xl"
+            }`}
+          >
             {team.map((m) => (
               <article
                 key={m.name}

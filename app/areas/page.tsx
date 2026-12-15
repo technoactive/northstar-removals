@@ -8,9 +8,9 @@ import { areaBySlug, areaGroups } from "@/lib/areas";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Areas We Cover | Removals Across North West London & Hertfordshire",
+  title: "Areas We Cover | Removals Across London & Hertfordshire",
   description:
-    "Removals across North West London and Hertfordshire from our Pinner depot: Harrow, Ruislip, Watford, Wembley, Hampstead and more. A local page for every area.",
+    "Removals across North West London, Hertfordshire and central London from our Pinner depot: Harrow, Watford, Ealing, Kensington, Chelsea, Westminster and more.",
   alternates: { canonical: "/areas" },
 };
 
@@ -35,7 +35,9 @@ export default function Areas() {
             do there most often.
           </p>
           <p>
-            Not listed? We cover every London borough and carry out
+            Every HA and W postcode is covered below, along with SW1 and the
+            rest of prime central London. Not listed? We cover every London
+            borough and carry out
             long-distance moves to the whole of the UK, so{" "}
             <Link
               href="/contact-us"
@@ -75,7 +77,7 @@ export default function Areas() {
                         {area.heroSubtitle}
                       </p>
                       <span className="mt-4 text-sm font-bold text-brand-600 transition group-hover:translate-x-1">
-                        Moving in {area.name} →
+                        Moving in {area.shortName ?? area.name} →
                       </span>
                     </Link>
                   </li>

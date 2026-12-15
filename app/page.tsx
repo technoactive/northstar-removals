@@ -52,7 +52,7 @@ const serviceCards = [
 ];
 
 const stats = [
-  { value: "20", label: "Years of experience" },
+  { value: "20+", label: "Years of experience" },
   { value: "14+", label: "Industry awards" },
   { value: "90%", label: "Repeat customers & referrals" },
   { value: "1,200+", label: "Verified reviews" },
@@ -60,24 +60,24 @@ const stats = [
 
 const whyChoose = [
   {
-    title: "Experience and Expertise",
-    body: "With 20 years in the industry, Northstar Removals boasts unparalleled experience and expertise in the art of moving. Our dedicated team of specialists, coupled with top-notch equipment and extensive packaging options, ensures the highest quality service at competitive rates.",
+    title: "Over 20 years of moving London",
+    body: "Denis started Northstar in Pinner in 2006 with one van. We are still family-run and still do the job the same way: trained crews, the right vehicle and proper packing materials on every move.",
   },
   {
-    title: "Customer-Centric Approach",
-    body: "At Northstar, we don't just move you - we listen, respond, and take the trouble to get it right. Our responsive and attentive team goes above and beyond to ensure every aspect of your move is executed flawlessly.",
+    title: "A fixed price, agreed up front",
+    body: "We survey your move free of charge, by video or at your home, and send a written fixed-price quotation. No hidden fees, and nothing added on the day.",
   },
   {
-    title: "Nationwide and Worldwide Coverage",
-    body: "Whether you're relocating within London, across the UK, or even to international destinations, Northstar has you covered. No move is too big or too small for us to handle with precision and care.",
+    title: "London, the UK and worldwide",
+    body: "House removals and office removals across London from our Pinner depot, long-distance moves anywhere in the UK, and international removals by road, sea and air.",
   },
   {
-    title: "Established Reputation",
-    body: "As a testament to our commitment to excellence, over 90% of our business comes from repeat customers and referrals. Our track record speaks for itself, assuring you that you're in capable hands.",
+    title: "Recommended by our customers",
+    body: "Around 90% of our work comes from repeat customers and referrals, backed by 1,200+ verified reviews and membership of the National Guild of Removers and the Removals Industry Ombudsman scheme.",
   },
   {
-    title: "Friendly and Professional Staff",
-    body: "Our team comprises friendly, experienced, and extensively trained professionals who prioritize making your move as smooth and stress-free as possible. From your initial inquiry to settling into your new home or office, we're with you every step of the way.",
+    title: "People you can talk to",
+    body: "Call us and you speak to the team who will plan and run your move, from your first enquiry to the last box in your new home or office.",
   },
 ];
 
@@ -166,8 +166,8 @@ export default function Home() {
               Move!
             </h1>
             <p className="fade-up fade-up-delay-2 mt-6 max-w-xl text-lg text-white/85 sm:text-xl">
-              Your trusted moving partner for 20 years — packing, moving
-              and storage across London, the UK and worldwide.
+              Your trusted removal company for over 20 years — packing,
+              moving and storage across London, the UK and worldwide.
             </p>
             <div className="fade-up fade-up-delay-3 mt-9 flex flex-col gap-4 sm:flex-row">
               <Link
@@ -281,7 +281,7 @@ export default function Home() {
                   Est. 2006
                 </p>
                 <p className="text-xs text-ice-200/80">
-                  Family-founded in London
+                  Family-founded in Pinner
                 </p>
               </div>
             </div>
@@ -290,14 +290,14 @@ export default function Home() {
                 Why choose Northstar?
               </p>
               <h2 className="mt-3 font-display text-3xl font-black italic text-navy-950 sm:text-4xl">
-                20 years of brilliant moves
+                Over 20 years of brilliant moves
               </h2>
               <p className="mt-4 leading-relaxed text-slate-600">
-                Since 2006, Northstar Removals has been the go-to
-                choice for individuals and businesses seeking seamless
-                relocation solutions. Our commitment to excellence is evident
-                in our comprehensive range of professional services tailored to
-                meet diverse demands.
+                Northstar is a family-run removal company based in Pinner.
+                Since 2006 we have been moving homes and businesses across
+                Harrow, North West London and the rest of the capital, and
+                packing, storing and shipping for customers around the UK and
+                overseas.
               </p>
               <div className="mt-8 space-y-5">
                 {whyChoose.map((item) => (
@@ -442,9 +442,10 @@ export default function Home() {
               </h2>
               <p className="mt-4 leading-relaxed text-slate-600">
                 Our depot is in Pinner, so Harrow, Ruislip, Northwood, Watford
-                and the rest of North West London are local work for us — and
-                we move families and businesses across the whole of London,
-                the UK and worldwide from there.
+                and the rest of North West London are local work for us. From
+                there we move families and businesses across the whole of
+                London, from Ealing and Chiswick to Kensington, Chelsea and
+                Westminster, and on to the rest of the UK and worldwide.
               </p>
               <Link
                 href="/areas"
@@ -513,9 +514,9 @@ export default function Home() {
               Discover the Northstar Difference
             </h2>
             <p className="mt-5 text-lg text-white/85">
-              Experience the peace of mind that comes with entrusting your move
-              to Northstar Removals. Contact us today to discuss your
-              relocation needs and let us handle the rest.
+              Tell us what you are moving and when. We will arrange a free
+              survey and send you a fixed-price quotation, with no obligation
+              and no hidden fees.
             </p>
             <Link
               href="/contact-us"

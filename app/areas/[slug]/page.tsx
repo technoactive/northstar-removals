@@ -75,6 +75,9 @@ export default async function AreaPage(props: PageProps<"/areas/[slug]">) {
   const area = areaBySlug(slug);
   if (!area) notFound();
 
+  /* Short form for buttons and phrases; headings keep the full name. */
+  const short = area.shortName ?? area.name;
+
   const index = areas.findIndex((a) => a.slug === area.slug);
   const areaReviews = [
     reviews[index % reviews.length],
@@ -86,27 +89,27 @@ export default async function AreaPage(props: PageProps<"/areas/[slug]">) {
 
   const services = [
     {
-      title: `House removals in ${area.name}`,
+      title: `House removals in ${short}`,
       href: "/domestic-moves",
       body: "Fixed-price home moves with full packing, dismantling and reassembly, and comprehensive insurance.",
     },
     {
-      title: `Office removals in ${area.name}`,
+      title: `Office removals in ${short}`,
       href: "/commercial-moves",
       body: "Planned, out-of-hours business moves with IT decommissioning, crates and secure records storage.",
     },
     {
-      title: `Storage near ${area.name}`,
+      title: `Storage near ${short}`,
       href: "/storage-solutions",
       body: "Containerised storage collected from your door and held in monitored warehouses, from one week upwards.",
     },
     {
-      title: `International moves from ${area.name}`,
+      title: `International moves from ${short}`,
       href: "/international-moves",
       body: "Export packing, shipping by road, sea and air, and customs paperwork handled door to door.",
     },
     {
-      title: `White glove service in ${area.name}`,
+      title: `White glove service in ${short}`,
       href: "/white-glove-service",
       body: "A dedicated move manager, bespoke crating for art and antiques, and fully managed moves.",
     },
@@ -229,13 +232,13 @@ export default async function AreaPage(props: PageProps<"/areas/[slug]">) {
                 {site.phones[0].label}
               </a>
               <p className="mt-3 text-sm text-white/75">
-                {`${site.address.join(", ")} — around ${area.driveMinutes} minutes from ${area.name}.`}
+                {`${site.address.join(", ")} — around ${area.driveMinutes} minutes from ${short}.`}
               </p>
               <Link
                 href="/contact-us"
                 className="mt-5 inline-block rounded-full bg-brand-600 px-6 py-3 text-sm font-bold shadow-lg shadow-brand-600/30 transition hover:bg-brand-500"
               >
-                Get a free {area.name} quote
+                Get a free {short} quote
               </Link>
             </div>
           </div>
@@ -338,12 +341,12 @@ export default async function AreaPage(props: PageProps<"/areas/[slug]">) {
         {/* FAQ */}
         <div className="mt-20">
           <FaqAccordion
-            heading={`${area.name} removals — frequently asked questions`}
+            heading={`${short} removals — frequently asked questions`}
             items={area.faqs}
           />
         </div>
 
-        <CtaBanner label={`Get your free ${area.name} quote`} />
+        <CtaBanner label={`Get your free ${short} quote`} />
 
         {/* Nearby */}
         {nearby.length > 0 && (

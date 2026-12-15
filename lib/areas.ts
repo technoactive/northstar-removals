@@ -16,6 +16,12 @@ export type Area = {
   slug: string;
   /** Display name, e.g. "Harrow". */
   name: string;
+  /**
+   * One-place form of a multi-place name ("Westminster" for "Westminster,
+   * Belgravia & Knightsbridge"), used in buttons and short phrases where the
+   * full name reads badly. Headings and links always use `name`.
+   */
+  shortName?: string;
   /** Wider region used in copy and schema, e.g. "North West London". */
   region: string;
   /** Local authority, used in schema `containedInPlace` and copy. */
@@ -242,7 +248,7 @@ export const areas: Area[] = [
           "Yes. Containerised storage with photographic inventories is used by many Northwood customers during renovations or extended time abroad.",
       },
     ],
-    nearby: ["pinner", "ruislip", "watford", "harrow", "hillingdon"],
+    nearby: ["pinner", "ruislip", "rickmansworth", "watford", "harrow", "hillingdon"],
     image: "/images/white-glove.jpg",
     imageAlt: "Northstar crew handling fine furniture with care",
   },
@@ -250,17 +256,18 @@ export const areas: Area[] = [
     slug: "stanmore",
     name: "Stanmore",
     region: "North West London",
-    borough: "London Borough of Harrow",
-    postcodes: ["HA7"],
+    borough: "London Boroughs of Harrow and Barnet",
+    postcodes: ["HA7", "HA8"],
     driveMinutes: 15,
-    title: "Removals Stanmore | House Movers for HA7 and Canons Park",
+    title: "Removals Stanmore & Edgware | House Movers for HA7 & HA8",
     description:
-      "Removals in Stanmore, Canons Park and Belmont from an award-winning company fifteen minutes away in Pinner. Family homes, flats, packing and storage.",
+      "Removals in Stanmore, Edgware, Canons Park and Belmont from an award-winning company fifteen minutes away in Pinner. Family homes, flats, packing and storage.",
     heroSubtitle:
-      "From the detached houses on Stanmore Hill to the flats by the Jubilee line terminus — local movers who know HA7.",
+      "From the detached houses on Stanmore Hill to Canons Park and Edgware next door — local movers who know HA7 and HA8.",
     intro: [
       "Stanmore combines some of the largest houses in the borough — around Stanmore Hill, Little Common and the Common — with 1930s semis in Belmont and Canons Park and a growing number of apartments near Stanmore station. We move all of them, and our Pinner depot is about fifteen minutes away.",
-      "Larger Stanmore moves often involve contents that need specialist handling: pianos, large wardrobes and dining tables, garden furniture and statuary, home gyms. We survey everything in person, bring the right equipment and quote a fixed price for the whole job.",
+      "Edgware (HA8) is the next stop east and we cover it from the same depot: the 1930s semis that make up most of the area, the large detached houses on Canons Drive and Edgwarebury Lane, and the flats along Station Road and around the Northern line terminus.",
+      "Larger Stanmore and Edgware moves often involve contents that need specialist handling: pianos, large wardrobes and dining tables, garden furniture and statuary, home gyms. We survey everything in person, bring the right equipment and quote a fixed price for the whole job.",
       "Stanmore is also a popular starting point for moves out to Hertfordshire and Buckinghamshire, and for international relocations, which we handle door to door.",
     ],
     localKnowledge: [
@@ -292,6 +299,11 @@ export const areas: Area[] = [
         question: "Do you provide packing materials for Stanmore moves?",
         answer:
           "Yes. We can deliver boxes, paper and tape ahead of the move, or carry out a full professional pack the day before.",
+      },
+      {
+        question: "Do you cover Edgware and the rest of HA8?",
+        answer:
+          "Yes. Edgware, Canons Park, Burnt Oak and Broadfields are all covered from our Pinner depot, around twenty minutes away, on the same fixed-price basis as Stanmore.",
       },
     ],
     nearby: ["harrow", "pinner", "bushey", "watford", "north-west-london"],
@@ -346,7 +358,7 @@ export const areas: Area[] = [
           "Yes. Our containerised storage is collected from your door, stored in a monitored warehouse and delivered back when you need it — there is no need to hire a van or visit a self-storage unit.",
       },
     ],
-    nearby: ["bushey", "pinner", "northwood", "stanmore", "st-albans"],
+    nearby: ["bushey", "rickmansworth", "pinner", "northwood", "stanmore", "st-albans"],
     image: "/images/hero.jpg",
     imageAlt: "Northstar Removals vehicles ready for a move",
   },
@@ -606,7 +618,7 @@ export const areas: Area[] = [
           "Yes, the whole borough of Ealing is covered, along with Chiswick and the rest of West London.",
       },
     ],
-    nearby: ["west-london", "wembley", "uxbridge", "hillingdon", "harrow"],
+    nearby: ["west-london", "chiswick", "wembley", "uxbridge", "hillingdon", "harrow"],
     image: "/images/domestic-family.jpg",
     imageAlt: "A family on moving day with Northstar Removals",
   },
@@ -658,7 +670,7 @@ export const areas: Area[] = [
           "Yes. Many Hampstead customers store contents with us during building work. Items are inventoried, wrapped and stored in monitored warehouses, with crated storage for fine art.",
       },
     ],
-    nearby: ["north-west-london", "north-london", "kensington", "wembley", "harrow"],
+    nearby: ["st-johns-wood", "north-west-london", "north-london", "kensington", "wembley", "harrow"],
     image: "/images/white-glove.jpg",
     imageAlt: "Northstar white glove crew handling valuable furniture",
   },
@@ -667,16 +679,16 @@ export const areas: Area[] = [
     name: "Kensington",
     region: "Central London",
     borough: "Royal Borough of Kensington and Chelsea",
-    postcodes: ["W8", "W11", "W14", "SW3", "SW5", "SW7", "SW10"],
+    postcodes: ["W8", "W10", "W11", "W14"],
     driveMinutes: 40,
-    title: "Removals Kensington & Chelsea | White Glove Movers W8, SW3, SW7",
+    title: "Removals Kensington | White Glove Movers for W8, W10, W11 & W14",
     description:
-      "Removals in Kensington, Chelsea, Notting Hill and Holland Park from an award-winning London company. Mansion blocks, fine art and RBKC parking suspensions.",
+      "Removals in Kensington, Notting Hill, Holland Park and North Kensington from an award-winning London company. Mansion blocks, fine art and RBKC parking.",
     heroSubtitle:
-      "Mansion blocks with porters, stucco terraces with basement flats, and a council that enforces every bay — Kensington and Chelsea moves handled with precision.",
+      "Mansion blocks with porters, stucco terraces with basement flats, and a council that enforces every bay — Kensington moves handled with precision.",
     intro: [
-      "Kensington and Chelsea moves are rarely simple. Mansion blocks with porters and strict hours, four-storey stucco terraces with the kitchen in the basement and bedrooms at the top, listed buildings, and the Royal Borough's parking regime all need to be managed. This is specialist work, and it is exactly what our White Glove Service was built for.",
-      "We have moved customers in Kensington, Holland Park, Notting Hill, South Kensington and Chelsea since 2006 — into and out of London, between flats in the same block, and abroad. A move here starts with a detailed survey and a written plan: vehicles, crew, parking, lift bookings, crating for art and antiques and a dedicated move manager if you want to hand the whole thing over.",
+      "Kensington moves are rarely simple. Mansion blocks with porters and strict hours, four-storey stucco terraces with the kitchen in the basement and bedrooms at the top, listed buildings, and the Royal Borough's parking regime all need to be managed. This is specialist work, and it is exactly what our White Glove Service was built for.",
+      "We have moved customers in Kensington, Holland Park, Notting Hill, North Kensington and Earl's Court since 2006 — into and out of London, between flats in the same block, and abroad. A move here starts with a detailed survey and a written plan: vehicles, crew, parking, lift bookings, crating for art and antiques and a dedicated move manager if you want to hand the whole thing over.",
       "Many of our Kensington customers are relocating internationally. We export-pack, ship by sea or air, manage customs paperwork and store whatever stays behind.",
     ],
     localKnowledge: [
@@ -709,8 +721,13 @@ export const areas: Area[] = [
         answer:
           "Yes. We supply insurance certificates and method statements to porters and managing agents and book lifts and service entrances ahead of the move.",
       },
+      {
+        question: "Do you cover Notting Hill, Ladbroke Grove and North Kensington?",
+        answer:
+          "Yes. W10 and W11 are covered along with W8 and W14, as is Earl's Court (SW5). Around Portobello Road we plan around market days, and we advise against the Notting Hill Carnival weekend, when the roads are closed.",
+      },
     ],
-    nearby: ["west-london", "hampstead", "north-west-london", "ealing", "north-london"],
+    nearby: ["chelsea", "mayfair", "westminster", "west-london", "hampstead"],
     image: "/images/white-glove.jpg",
     imageAlt: "Fine furniture being prepared for a white glove move",
   },
@@ -725,7 +742,7 @@ export const areas: Area[] = [
     description:
       "North London removals from an award-winning company in Pinner. Barnet, Finchley, Muswell Hill, Crouch End and Islington. Homes, offices, packing and storage.",
     heroSubtitle:
-      "From Barnet and Finchley to Muswell Hill, Crouch End and Islington — a North London removal company with 20 years of local moves behind it.",
+      "From Barnet and Finchley to Muswell Hill, Crouch End and Islington — a North London removal company with over 20 years of local moves behind it.",
     intro: [
       "North London has been part of our patch since Northstar started in 2006. From our Pinner depot we reach Mill Hill, Finchley and Barnet in around half an hour, and Muswell Hill, Crouch End, Highgate and Islington not long after.",
       "The area covers everything from large detached houses in Totteridge and Hampstead Garden Suburb to Victorian terraces in Crouch End and Islington and converted flats throughout. Parking is controlled across most of these boroughs, so suspensions from Barnet, Haringey, Islington or Camden are usually part of the plan, and we handle them.",
@@ -814,7 +831,7 @@ export const areas: Area[] = [
           "Yes. Containerised storage is collected, stored in a monitored warehouse and delivered back when your purchase completes.",
       },
     ],
-    nearby: ["ealing", "kensington", "hillingdon", "uxbridge", "wembley"],
+    nearby: ["chiswick", "ealing", "kensington", "hillingdon", "uxbridge", "wembley"],
     image: "/images/office-move.jpg",
     imageAlt: "Northstar crew during a West London office move",
   },
@@ -922,6 +939,320 @@ export const areas: Area[] = [
     image: "/images/domestic-family.jpg",
     imageAlt: "A family settling into their new home after a Northstar move",
   },
+  {
+    slug: "rickmansworth",
+    name: "Rickmansworth & Chorleywood",
+    region: "Hertfordshire",
+    borough: "Three Rivers District Council",
+    postcodes: ["WD3"],
+    driveMinutes: 15,
+    title: "Removals Rickmansworth & Chorleywood | Local Movers for WD3",
+    description:
+      "Removals in Rickmansworth, Chorleywood, Croxley Green and Loudwater from an award-winning company fifteen minutes away in Pinner. Packing, storage, fixed prices.",
+    heroSubtitle:
+      "Straight up the A404 from our Pinner depot — Rickmansworth, Chorleywood, Croxley Green and Loudwater are local moves for us.",
+    intro: [
+      "WD3 starts where our home patch ends. Rickmansworth is around fifteen minutes from the depot through Northwood, with Croxley Green, Mill End, Loudwater and Chorleywood only a little further, so the whole postcode is local work for us.",
+      "Most moves here are family houses: the Metroland homes of the Cedars Estate and Croxley Green, Victorian cottages around Rickmansworth High Street and Church Street, and large houses in their own grounds in Loudwater, Chorleywood and Heronsgate. Bigger homes mean more contents — outbuildings, garden furniture, pianos, home gyms — so we survey in person and quote one fixed price for all of it.",
+      "Rickmansworth and Chorleywood are a natural next step from Harrow, Pinner and Northwood, and a popular move out of London along the Metropolitan line. We handle both ends as a single move, with storage in between if your completion dates do not line up.",
+    ],
+    localKnowledge: [
+      {
+        title: "Private estates and unmade lanes",
+        body: "Loudwater is a private estate, and Heronsgate and some of the lanes around Chorleywood Common are narrow, unmade or privately maintained. We check the approach on the survey and send a vehicle that will reach the house without damaging the road or the verges.",
+      },
+      {
+        title: "Town-centre cottages and station flats",
+        body: "The streets off Rickmansworth High Street are narrow with little parking, and the flats near the station and the canal have their own access rules. We arrange parking and any lift booking in advance so the crew can work from outside the door.",
+      },
+      {
+        title: "Moving out of London",
+        body: "Leaving a London flat usually means a parking suspension, a tight staircase and perhaps a lift booking. We deal with that end as routine and quote the London and Hertfordshire ends as one fixed price.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is there a travel charge for Rickmansworth or Chorleywood?",
+        answer:
+          "No. Rickmansworth is around fifteen minutes from our Pinner depot and Chorleywood about twenty, so nothing is added for travel anywhere in WD3. Your quote is a fixed price based on the move itself.",
+      },
+      {
+        question: "Which parts of WD3 do you cover?",
+        answer:
+          "All of it: Rickmansworth, Chorleywood, Croxley Green, Mill End, Maple Cross, Loudwater, Heronsgate, Sarratt and Moor Park, along with neighbouring Northwood and Watford.",
+      },
+      {
+        question: "Can you move a large house with a piano, antiques and garden contents?",
+        answer:
+          "Yes. Larger homes are surveyed in person and often packed and moved over more than one day. Pianos are moved by a trained crew, and our White Glove Service adds crating for art and antiques and a move manager on site.",
+      },
+    ],
+    nearby: ["northwood", "watford", "pinner", "ruislip", "bushey"],
+    image: "/images/hero.jpg",
+    imageAlt: "Northstar Removals vehicles ready for a Hertfordshire move",
+  },
+  {
+    slug: "westminster",
+    name: "Westminster, Belgravia & Knightsbridge",
+    shortName: "Westminster",
+    region: "Central London",
+    borough: "City of Westminster",
+    postcodes: ["SW1"],
+    driveMinutes: 45,
+    title: "Removals Westminster, Belgravia & Knightsbridge | SW1 Movers",
+    description:
+      "Removals in Westminster, Belgravia, Knightsbridge, Pimlico and St James's (SW1) from an award-winning London company. Mews access, porters and parking handled.",
+    heroSubtitle:
+      "Stucco terraces, cobbled mews and portered mansion blocks — SW1 moves planned to the hour and carried out by our most experienced crews.",
+    intro: [
+      "SW1 is one of the most tightly managed postcodes in London to move in. Belgravia's stucco terraces and mews, the mansion blocks of Victoria, Pimlico and Westminster, and the apartments around Knightsbridge and St James's all come with conditions: estate and managing-agent permissions, porters' hours, booked lifts and Westminster City Council's parking suspensions. Our job is to have all of it agreed before the lorry leaves Pinner.",
+      "A move here starts with a survey in person and a written plan covering vehicles, crew, parking, access and timing. Where the contents call for it — fine art, antiques, pianos, wine — our White Glove Service adds bespoke crating and a dedicated move manager, so you can hand over the whole job.",
+      "Many SW1 moves are between London homes, out to the country or abroad. We carry out UK and international removals door to door, and store whatever is not travelling.",
+    ],
+    localKnowledge: [
+      {
+        title: "Mews houses and low arches",
+        body: "Belgravia's mews are cobbled, narrow and often entered through an arch a large lorry will not clear. We measure the entrance on the survey and, where needed, shuttle with a smaller van from the nearest legal bay.",
+      },
+      {
+        title: "Porters, agents and estates",
+        body: "Most blocks, and many estate-managed houses, need a lift or service-entrance booking, an insurance certificate and set working hours. We send the paperwork to the porter or managing agent ahead of the day.",
+      },
+      {
+        title: "Parking, the Congestion Charge and closures",
+        body: "Westminster suspensions are booked as soon as your date is confirmed. Part of SW1 is inside the Congestion Charge zone, and roads around Whitehall, The Mall and Parliament Square close for state and ceremonial events, so we check the date and the route before we commit to it.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you arrange parking suspensions in Westminster?",
+        answer:
+          "Yes. We apply to Westminster City Council, pay the fee and include it in your fixed-price quote. We need your date confirmed early enough to meet the council's notice period.",
+      },
+      {
+        question: "Can you move a mews house that a lorry cannot reach?",
+        answer:
+          "Yes. We survey in person and, where the mews or its arch is too tight, load a smaller van at the door and transfer to the main vehicle nearby. It is planned in advance and included in the price.",
+      },
+      {
+        question: "Do you offer confidential moves in Belgravia and Knightsbridge?",
+        answer:
+          "Yes. On request we use non-branded vehicles and brief the crew to keep the destination private, as part of our White Glove Service.",
+      },
+    ],
+    nearby: ["chelsea", "mayfair", "kensington", "st-johns-wood", "west-london"],
+    image: "/images/white-glove.jpg",
+    imageAlt: "Northstar crew carrying out a white glove move in central London",
+  },
+  {
+    slug: "mayfair",
+    name: "Mayfair, Marylebone & Paddington",
+    shortName: "Mayfair",
+    region: "Central London",
+    borough: "City of Westminster",
+    postcodes: ["W1", "W2", "W9"],
+    driveMinutes: 40,
+    title: "Removals Mayfair, Marylebone & Paddington | W1, W2 & W9 Movers",
+    description:
+      "Home and office removals in Mayfair, Marylebone, Paddington, Bayswater and Maida Vale from an award-winning London company. Lifts, porters and parking arranged.",
+    heroSubtitle:
+      "Mayfair townhouses, Marylebone mansion blocks, Paddington Basin towers and Maida Vale garden flats — W1, W2 and W9 moves with every booking made in advance.",
+    intro: [
+      "The A40 runs from our side of London straight to Paddington and the Marylebone Road, which makes W1, W2 and W9 one of the easier parts of central London for us to reach — around forty minutes from the Pinner depot off-peak.",
+      "The three postcodes are very different. Mayfair and Marylebone are townhouses, mansion blocks and flats above shops and offices, many on the great estates with their own rules for contractors. Paddington and Bayswater mix white stucco terraces, long since converted into flats, with the new towers around Paddington Basin. Maida Vale and Little Venice are red-brick mansion blocks and large garden flats on wide, permit-only streets. We survey each move in person and plan vehicles, crew and parking around the building.",
+      "W1 is office territory too. We relocate practices, studios and head offices in Mayfair, Marylebone, Fitzrovia and Paddington, normally out of hours, with crates, IT decommissioning and secure storage for furniture and records.",
+    ],
+    localKnowledge: [
+      {
+        title: "Goods lifts and loading bays",
+        body: "Paddington Basin and the newer Marylebone developments need a booked goods lift, a loading-bay slot and an insurance certificate. We arrange all three with the concierge or building manager before the day.",
+      },
+      {
+        title: "Mansion blocks with small lifts",
+        body: "Many older blocks in Marylebone and Maida Vale have a small passenger lift or none at all. We allow the crew and time for the stair carry, protect the common parts and dismantle anything that will not make the turn.",
+      },
+      {
+        title: "Parking and the Congestion Charge",
+        body: "Westminster City Council suspensions are booked in advance for both ends of the move. Mayfair, Soho and most of Marylebone are inside the Congestion Charge zone, which we allow for when we plan and price the job.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can you move an office in Mayfair or Marylebone outside working hours?",
+        answer:
+          "Yes. Most of our commercial moves are carried out in the evening or at the weekend, so your team leaves on Friday and starts at the new premises on Monday.",
+      },
+      {
+        question: "Do you cover Bayswater, Maida Vale and Little Venice?",
+        answer:
+          "Yes. All of W1, W2 and W9 — Mayfair, Marylebone, Soho, Fitzrovia, Paddington, Bayswater, Lancaster Gate, Maida Vale and Little Venice — plus neighbouring St John's Wood, Kensington and Westminster.",
+      },
+      {
+        question: "Will you deal with the porter or building manager for us?",
+        answer:
+          "Yes. We provide the insurance certificate and method statement the building asks for and book the lift, service entrance or loading bay ahead of the move.",
+      },
+    ],
+    nearby: ["westminster", "st-johns-wood", "kensington", "chelsea", "hampstead"],
+    image: "/images/office-move.jpg",
+    imageAlt: "Furniture wrapped and boxed for a central London move",
+  },
+  {
+    slug: "chelsea",
+    name: "Chelsea & South Kensington",
+    region: "Central London",
+    borough: "Royal Borough of Kensington and Chelsea",
+    postcodes: ["SW3", "SW7", "SW10"],
+    driveMinutes: 45,
+    title: "Removals Chelsea & South Kensington | Movers for SW3, SW7 & SW10",
+    description:
+      "Removals in Chelsea, South Kensington and West Chelsea from an award-winning London company. Garden squares, mansion flats, fine art and RBKC parking handled.",
+    heroSubtitle:
+      "Red-brick mansion flats, garden-square houses and studios off the King's Road — Chelsea and South Kensington moves planned in detail.",
+    intro: [
+      "Chelsea and South Kensington pack a great deal into three postcodes: the red-brick mansion flats and Cadogan Estate houses of SW3, the stucco terraces and museum-quarter apartments of SW7, and the houses, studios and riverside blocks of SW10 from The Boltons down to Chelsea Harbour. Nearly all of it is period property with stairs, basements and nowhere obvious to put a lorry.",
+      "We plan these moves from a survey in person: which vehicles will fit the street, where they can legally stop, how each large piece leaves the building and what needs crating. For homes with art, antiques or a piano, our White Glove Service provides bespoke crates and a dedicated move manager on site.",
+      "South Kensington has a large international community, and many moves here begin or end abroad. We export-pack, ship by road, sea and air, look after the customs paperwork and store whatever is staying in London.",
+    ],
+    localKnowledge: [
+      {
+        title: "RBKC parking suspensions",
+        body: "The Royal Borough needs suspensions booked ahead and enforces them strictly. We apply, pay and put out the signage, and tell you early if your street calls for a smaller vehicle.",
+      },
+      {
+        title: "Match days and the Flower Show",
+        body: "Fulham Road and the streets near Stamford Bridge are restricted on Chelsea match days, and the Chelsea Flower Show ties up Royal Hospital Road and the Embankment each May. We check the calendar before confirming your date.",
+      },
+      {
+        title: "Five floors and a basement kitchen",
+        body: "A typical terrace here runs from a basement kitchen to top-floor bedrooms. We allow the crew for the stairs, protect banisters, floors and door frames, and crate mirrors, paintings and chandeliers rather than carry them loose.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you offer a fully managed move in Chelsea?",
+        answer:
+          "Yes. Our White Glove Service includes a dedicated on-site move manager, full packing and unpacking, room layout planning and crating for valuables, so the house is ready when you walk in.",
+      },
+      {
+        question: "Do you cover West Chelsea, World's End and Chelsea Harbour?",
+        answer:
+          "Yes. All of SW3, SW7 and SW10 is covered, along with Kensington, Knightsbridge, Belgravia and Fulham next door.",
+      },
+      {
+        question: "Can you move us from Chelsea to the country or overseas?",
+        answer:
+          "Yes. Long-distance UK moves are quoted as one fixed price, and international moves are handled door to door with export packing, shipping and customs documentation.",
+      },
+    ],
+    nearby: ["kensington", "westminster", "mayfair", "west-london", "chiswick"],
+    image: "/images/white-glove.jpg",
+    imageAlt: "Careful handling of furniture on a Chelsea move",
+  },
+  {
+    slug: "st-johns-wood",
+    name: "St John's Wood",
+    region: "North West London",
+    borough: "City of Westminster",
+    postcodes: ["NW8"],
+    driveMinutes: 35,
+    title: "Removals St John's Wood | Premium Movers for NW8",
+    description:
+      "Removals in St John's Wood (NW8) from an award-winning North West London company. Detached villas, portered mansion blocks, fine art and parking all handled.",
+    heroSubtitle:
+      "Detached villas behind garden walls, portered blocks by Regent's Park and Lord's on the doorstep — NW8 moves handled with care.",
+    intro: [
+      "St John's Wood is unusual for inner London: wide avenues of detached and semi-detached villas with their own drives and gardens, alongside large mansion blocks on Wellington Road, Prince Albert Road and Abbey Road. It is around thirty-five minutes from our Pinner depot, at the central end of the North West London patch we work in every day.",
+      "Villa moves are big jobs — five or six bedrooms, art, pianos, wine and a garden's worth of furniture — and are usually packed and moved over several days under our White Glove Service, with a move manager on site. Apartment moves are about the building: a booked service lift, the porter's hours and protection for the lobby and corridors.",
+      "NW8 is home to many international families, so moves here often start or finish overseas. We export-pack, ship by road, sea and air, manage the customs paperwork and store anything that stays behind.",
+    ],
+    localKnowledge: [
+      {
+        title: "Lord's match days",
+        body: "St John's Wood Road, Wellington Road and Grove End Road are busy and more tightly controlled on major match days at Lord's. We check the fixture list before confirming a date in that corner of NW8.",
+      },
+      {
+        title: "Portered mansion blocks",
+        body: "Most blocks need a service-lift booking, proof of insurance and agreed working hours. We arrange these with the porter or managing agent and protect lifts and common parts on the day.",
+      },
+      {
+        title: "Gated villas and walled gardens",
+        body: "Many houses sit behind gates and high walls with little room to turn. We confirm on the survey whether a lorry can get onto the drive and, if not, book a parking suspension outside.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you arrange parking suspensions in St John's Wood?",
+        answer:
+          "Yes. Most of NW8 is in the City of Westminster, with a few streets in Camden. We apply to the right council, pay the fee and include it in your fixed-price quote.",
+      },
+      {
+        question: "Can you run the whole move while we are away?",
+        answer:
+          "Yes. With our White Glove Service a dedicated move manager is on site throughout, and the crew packs, moves, unpacks and reassembles so the house is ready when you arrive.",
+      },
+      {
+        question: "Can you ship our belongings abroad from St John's Wood?",
+        answer:
+          "Yes. International removals by road, sea and air are handled door to door, including export packing, customs documentation and storage at either end.",
+      },
+    ],
+    nearby: ["hampstead", "mayfair", "north-west-london", "kensington", "wembley"],
+    image: "/images/domestic-family.jpg",
+    imageAlt: "A family on moving day with Northstar Removals",
+  },
+  {
+    slug: "chiswick",
+    name: "Chiswick & Richmond",
+    region: "West London",
+    borough: "London Boroughs of Hounslow and Richmond upon Thames",
+    postcodes: ["W4", "TW9", "TW10"],
+    driveMinutes: 35,
+    title: "Removals Chiswick & Richmond | House Movers for W4, TW9 & TW10",
+    description:
+      "Removals in Chiswick, Kew, Richmond, Ham and Petersham from an award-winning London company. Period houses, riverside homes, parking suspensions and storage.",
+    heroSubtitle:
+      "Bedford Park, Grove Park and Strand-on-the-Green; Kew, Richmond Hill, Ham and Petersham — riverside West London, with access and parking sorted in advance.",
+    intro: [
+      "Chiswick and Richmond are where West London turns leafy: Arts and Crafts houses in Bedford Park, Edwardian family homes in Grove Park, Georgian terraces around Richmond Green and Richmond Hill, Victorian villas in Kew and cottages by the river at Strand-on-the-Green, Ham and Petersham. We reach Chiswick in around half an hour from Pinner via the North Circular, and Richmond shortly after.",
+      "These are mostly whole-house moves for families, often with a loft room, a garden office and a piano to account for, and a controlled parking zone outside. We survey in person, book the suspension with Hounslow or Richmond council and quote one fixed price.",
+      "We also move flats along Chiswick High Road and in Richmond town centre, relocate offices at Chiswick Park and around Richmond, and provide storage for customers between a sale and a purchase.",
+    ],
+    localKnowledge: [
+      {
+        title: "Riverside paths and tide times",
+        body: "Houses on Strand-on-the-Green front a footpath rather than a road, and the path and parts of the Richmond and Petersham riverside flood on spring tides. We plan the carry from the nearest road and check the tide table when we set the time.",
+      },
+      {
+        title: "No lorries through Richmond Park",
+        body: "Commercial vehicles are not allowed through Richmond Park, so moves to Ham, Petersham and the Kingston side go round by road. We route and time the job to allow for it.",
+      },
+      {
+        title: "Conservation areas and narrow roads",
+        body: "Bedford Park, Kew Green and Petersham have narrow roads, tight corners and protected trees and verges. We choose vehicle sizes on the survey and shuttle with a smaller van where a lorry will not fit.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you arrange parking suspensions in Chiswick and Richmond?",
+        answer:
+          "Yes. We apply to Hounslow Council for Chiswick addresses and Richmond Council for TW9 and TW10, pay the fee and include it in your fixed-price quote.",
+      },
+      {
+        question: "Which areas around Chiswick and Richmond do you cover?",
+        answer:
+          "Chiswick, Bedford Park, Grove Park, Gunnersbury, Strand-on-the-Green, Kew, North Sheen, Richmond, Richmond Hill, Ham and Petersham, along with Brentford, Twickenham, Hammersmith and Ealing nearby.",
+      },
+      {
+        question: "Can you store our furniture while building work is done?",
+        answer:
+          "Yes. Containerised storage is collected from your door, held in a monitored warehouse and delivered back when the work is finished, from one week upwards.",
+      },
+    ],
+    nearby: ["west-london", "ealing", "kensington", "chelsea", "hillingdon"],
+    image: "/images/domestic-family.jpg",
+    imageAlt: "A family moving home in West London with Northstar Removals",
+  },
 ];
 
 export const areaBySlug = (slug: string) =>
@@ -935,7 +1266,7 @@ export const areaGroups: { title: string; slugs: string[] }[] = [
   },
   {
     title: "Hertfordshire",
-    slugs: ["watford", "bushey", "st-albans"],
+    slugs: ["watford", "bushey", "rickmansworth", "st-albans"],
   },
   {
     title: "Across London",
@@ -944,9 +1275,14 @@ export const areaGroups: { title: string; slugs: string[] }[] = [
       "wembley",
       "ealing",
       "west-london",
+      "chiswick",
       "hampstead",
+      "st-johns-wood",
       "north-london",
       "kensington",
+      "chelsea",
+      "mayfair",
+      "westminster",
     ],
   },
 ];

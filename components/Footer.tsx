@@ -109,7 +109,7 @@ export default function Footer() {
       <nav aria-label="Areas we cover" className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 py-6">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">
-            Removals across North West London &amp; Hertfordshire
+            Removals across London &amp; Hertfordshire
           </p>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
             {areas.map((a) => (

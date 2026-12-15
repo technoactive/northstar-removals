@@ -17,6 +17,19 @@ import { areas } from "@/lib/areas";
  */
 const LAUNCH = "2026-08-26"; // original content written for the rebuild
 const LOCAL_SEO = "2026-10-06"; // area pages, new services, retitles
+const PRIME_AREAS = "2026-12-15"; // six central/Herts area pages, copy refresh
+
+/** Area pages created or re-scoped after LOCAL_SEO; the rest keep that date. */
+const areaUpdated: Record<string, string> = {
+  rickmansworth: PRIME_AREAS, // page created
+  westminster: PRIME_AREAS, // page created
+  mayfair: PRIME_AREAS, // page created
+  chelsea: PRIME_AREAS, // page created
+  "st-johns-wood": PRIME_AREAS, // page created
+  chiswick: PRIME_AREAS, // page created
+  kensington: PRIME_AREAS, // re-scoped to W8/W10/W11/W14; Chelsea split out
+  stanmore: PRIME_AREAS, // Edgware (HA8) added
+};
 
 const pages: {
   path: string;
@@ -25,7 +38,7 @@ const pages: {
 }[] = [
   {
     path: "/",
-    lastModified: LOCAL_SEO, // new services + areas sections, retitle
+    lastModified: PRIME_AREAS, // "why choose" copy rewritten, new area links
     images: ["/images/hero.jpg", "/images/domestic-family.jpg"],
   },
   {
@@ -63,13 +76,13 @@ const pages: {
     lastModified: LOCAL_SEO, // page created
     images: ["/images/white-glove.jpg"],
   },
-  { path: "/areas", lastModified: LOCAL_SEO }, // page created
+  { path: "/areas", lastModified: PRIME_AREAS }, // six area cards added
   ...areas.map((a) => ({
     path: `/areas/${a.slug}`,
-    lastModified: LOCAL_SEO, // pages created
+    lastModified: areaUpdated[a.slug] ?? LOCAL_SEO,
     images: [a.image],
   })),
-  { path: "/about-us", lastModified: LOCAL_SEO }, // redesigned: story, values, timeline, team
+  { path: "/about-us", lastModified: PRIME_AREAS }, // team updated
   { path: "/reviews", lastModified: LAUNCH },
   {
     path: "/awards",
