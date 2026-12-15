@@ -120,9 +120,11 @@ nearby-area links, and links from the nav, footer and homepage.
       (`lib/tips.ts`), linked in the footer — 2026-12-15. Client to confirm
       the insurance figures (£25k/£50k per load, declare items over £3,000)
       and where the full removal Terms & Conditions can be read.
-- [ ] About page: Greg Sillett (Sales Manager) bio and photo. Belinda removed
-      2026-12-15; the team row switches back to three columns automatically
-      when a third member is added.
+- [x] About page: Greg Sillett (Sales Manager) added with the client's bio,
+      Belinda removed — 2026-12-15.
+- [ ] Greg's photo: his card shows initials until one arrives. Save it as
+      `public/images/team-greg.jpg` and set `image` on his entry in
+      `app/about-us/page.tsx`.
 
 ## Phase 3 — Ongoing growth
 

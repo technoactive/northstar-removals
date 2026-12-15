@@ -128,7 +128,8 @@ const accreditations = [
 type Member = {
   name: string;
   role: string;
-  image: string;
+  /** Omit until a photo is supplied: the card shows the member's initials. */
+  image?: string;
   summary: string;
   bio: string[];
 };
@@ -160,6 +161,17 @@ const directors: Member[] = [
 ];
 
 const team: Member[] = [
+  {
+    name: "Greg Sillett",
+    role: "Sales Manager",
+    summary:
+      "Brings 25 years of relocation sales experience and two decades as a project manager. Known for his warm, approachable manner, Greg helps homeowners and businesses alike plan smooth, stress-free moves from start to finish.",
+    bio: [
+      "With 25 years of experience in relocation sales and 20 years working on the ground as a project manager at leading London moving and specialist relocation firms, Greg brings a calm, reassuring presence to every move at Northstar Removals. Over his career, he has overseen projects of every size — including complex, high-care relocations for the British Library, BP, Imperial College, and St John Ambulance’s private museum.",
+      "Today, Greg applies that same attention to detail and meticulous planning to help families and homeowners move with complete peace of mind. Whether you are moving down the road in Pinner or relocating across London, he prides himself on friendly, honest advice, clear communication, and taking the stress out of moving day from the very first conversation.",
+      "Outside of work, Greg is a passionate football fan who loves following the game whenever he gets the chance.",
+    ],
+  },
   {
     name: "Paulina Ruszkowska",
     role: "Office Manager",
@@ -238,13 +250,25 @@ function Avatar({
     // Team photos are cut-outs on black; a navy disc behind them makes the
     // crop read as deliberate rather than as a black square.
     <div className={`${dims} shrink-0 overflow-hidden rounded-full bg-navy-950 shadow-xl ring-4 ring-white`}>
-      <Image
-        src={member.image}
-        alt={`${member.name}, ${member.role} at Northstar Removals`}
-        width={px}
-        height={px}
-        className="h-full w-full object-cover"
-      />
+      {member.image ? (
+        <Image
+          src={member.image}
+          alt={`${member.name}, ${member.role} at Northstar Removals`}
+          width={px}
+          height={px}
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="flex h-full w-full items-center justify-center bg-gradient-to-br from-navy-800 to-navy-950 font-display text-3xl font-black italic text-white"
+        >
+          {member.name
+            .split(" ")
+            .map((part) => part[0])
+            .join("")}
+        </span>
+      )}
     </div>
   );
 }
@@ -302,7 +326,7 @@ export default function AboutUs() {
               "@type": "Person",
               name: m.name,
               jobTitle: m.role,
-              image: `${siteUrl}${m.image}`,
+              ...(m.image ? { image: `${siteUrl}${m.image}` } : {}),
               worksFor: { "@id": ORG_ID },
             })),
           ],
