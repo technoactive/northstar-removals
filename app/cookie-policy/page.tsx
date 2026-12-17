@@ -57,8 +57,9 @@ export default function CookiePolicyPage() {
                   <strong>_ga_{gaMeasurementId.replace("G-", "")}</strong>,
                   which last for up to two years and are used to tell
                   visitors apart. They record information such as the pages
-                  you view, your approximate location, and your device and
-                  browser. If you choose Decline, Google Analytics is not
+                  you view, your approximate location, your device and
+                  browser, and whether you send an enquiry or tap one of our
+                  phone, WhatsApp or email links. If you choose Decline, Google Analytics is not
                   loaded and these cookies are not set. See{" "}
                   <a
                     href="https://policies.google.com/technologies/partner-sites"

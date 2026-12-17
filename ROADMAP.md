@@ -108,7 +108,11 @@ nearby-area links, and links from the nav, footer and homepage.
       cookie-banner acceptance — `components/GoogleAnalytics.tsx`,
       `lib/consent.ts`; Google hosts allowed in the CSP in `next.config.ts`
       (2026-12-17). Visitors who accepted the old banner are asked again.
-- [ ] Track quote-form submissions and phone-number taps as conversions
+- [x] Events sent to GA4 (`lib/analytics.ts`): `generate_lead` on a
+      successful quote-form submission; `phone_click`, `whatsapp_click` and
+      `email_click` on taps of those links anywhere on the site (2026-12-17)
+- [ ] In Google Analytics, mark those four events as key events (Admin →
+      Events) once each has been received
 - [x] Cookie and privacy policies list the analytics cookies; the cookie
       policy has a "Change my cookie choice" button
 

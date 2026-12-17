@@ -18,7 +18,10 @@ export default function MobileActionBar() {
     <>
       {/* Spacer so page content isn't hidden behind the fixed bar */}
       <div aria-hidden="true" className="h-16 md:hidden" />
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-white/10 bg-navy-950/95 backdrop-blur md:hidden">
+      <div
+        data-ga-area="mobile-bar"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-white/10 bg-navy-950/95 backdrop-blur md:hidden"
+      >
         <a
           href={site.phones[0].href}
           className="flex items-center justify-center gap-2 py-4 text-sm font-bold text-white transition active:bg-navy-900"

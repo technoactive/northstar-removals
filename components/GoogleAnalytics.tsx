@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import Script from "next/script";
+import { trackContactClick } from "@/lib/analytics";
 import { readConsent, serverConsent, subscribeConsent } from "@/lib/consent";
 import { gaMeasurementId } from "@/lib/site";
 
@@ -33,7 +34,8 @@ function clearAnalyticsCookies() {
  * advertising cookie (_gcl_au) and pings DoubleClick for ad audiences.
  *
  * GA4's enhanced measurement records client-side navigations itself, so no
- * route-change tracking is needed here. The Google hosts used are allowed in
+ * route-change tracking is needed here. Conversion events (quote form, phone,
+ * WhatsApp and email taps) are described in lib/analytics.ts. The Google hosts used are allowed in
  * the Content-Security-Policy in next.config.ts.
  */
 export default function GoogleAnalytics() {
@@ -53,6 +55,14 @@ export default function GoogleAnalytics() {
     ] = !granted;
     if (!granted) clearAnalyticsCookies();
   }, [consent, granted]);
+
+  // Phone, WhatsApp and email taps, reported from one listener for the
+  // whole site (see lib/analytics.ts).
+  useEffect(() => {
+    if (!granted) return;
+    document.addEventListener("click", trackContactClick, true);
+    return () => document.removeEventListener("click", trackContactClick, true);
+  }, [granted]);
 
   if (!granted) return null;
 

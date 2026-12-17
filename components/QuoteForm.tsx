@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { useRouter } from "next/navigation";
+import { trackEvent } from "@/lib/analytics";
 import Select from "@/components/Select";
 import DatePicker from "@/components/DatePicker";
 import { submitQuote, type QuoteFormState } from "@/app/actions/quote";
@@ -444,7 +445,14 @@ export default function QuoteForm() {
   const summaryId = useId();
 
   useEffect(() => {
-    if (state.ok) router.push("/thank-you");
+    if (!state.ok) return;
+    // Counted here, on a confirmed submission, rather than on the thank-you
+    // page, which can be reloaded or opened directly.
+    trackEvent("generate_lead", { lead_source: "quote_form", move_type: moveType });
+    router.push("/thank-you");
+    // moveType cannot change once the form has been replaced by the
+    // confirmation, so it is read here without being a dependency.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.ok, router]);
 
   useEffect(() => {
