@@ -104,9 +104,13 @@ nearby-area links, and links from the nav, footer and homepage.
 
 ### 6. Analytics (consent-gated)
 
-- [ ] Add GA4 or Plausible, loaded only after cookie-banner acceptance
+- [x] GA4 (`G-L7EFG4M165`, set in `lib/site.ts`) loaded only after
+      cookie-banner acceptance — `components/GoogleAnalytics.tsx`,
+      `lib/consent.ts`; Google hosts allowed in the CSP in `next.config.ts`
+      (2026-12-17). Visitors who accepted the old banner are asked again.
 - [ ] Track quote-form submissions and phone-number taps as conversions
-- [ ] Update the cookie policy to list the analytics cookies
+- [x] Cookie and privacy policies list the analytics cookies; the cookie
+      policy has a "Change my cookie choice" button
 
 ### 6b. Waiting on client assets (requested 2026-12-15)
 

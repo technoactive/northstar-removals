@@ -18,6 +18,7 @@ import { areas } from "@/lib/areas";
 const LAUNCH = "2026-08-26"; // original content written for the rebuild
 const LOCAL_SEO = "2026-10-06"; // area pages, new services, retitles
 const PRIME_AREAS = "2026-12-15"; // six central/Herts area pages, copy refresh
+const GA_CONSENT = "2026-12-17"; // Google Analytics added to the policies
 
 /** Area pages created or re-scoped after LOCAL_SEO; the rest keep that date. */
 const areaUpdated: Record<string, string> = {
@@ -91,8 +92,8 @@ const pages: {
     images: ["/images/award-2024.jpg", "/images/award-2023.jpg"],
   },
   { path: "/contact-us", lastModified: LOCAL_SEO }, // WhatsApp + badges
-  { path: "/privacy-policy", lastModified: LAUNCH },
-  { path: "/cookie-policy", lastModified: LOCAL_SEO }, // analytics wording
+  { path: "/privacy-policy", lastModified: GA_CONSENT }, // Google Analytics
+  { path: "/cookie-policy", lastModified: GA_CONSENT }, // Google Analytics
   { path: "/terms-of-service", lastModified: LAUNCH },
 ];
 

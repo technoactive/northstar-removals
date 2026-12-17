@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
       title="Privacy Policy"
       path="/privacy-policy"
       intro="Your privacy matters to us. This policy explains what personal data we collect, why we collect it, and the rights you have over it."
-      lastUpdated="26 August 2026"
+      lastUpdated="17 December 2026"
       sections={[
         {
           heading: "Who we are",
@@ -60,8 +60,9 @@ export default function PrivacyPolicyPage() {
                 </li>
                 <li>
                   <strong>Technical data</strong> — limited technical
-                  information such as browser type and pages visited, where
-                  cookies or similar technologies are used (see our{" "}
+                  information such as browser type and pages visited. If you
+                  accept analytics cookies, this is collected through Google
+                  Analytics (see our{" "}
                   <Link href="/cookie-policy">Cookie Policy</Link>).
                 </li>
               </ul>
@@ -133,6 +134,10 @@ export default function PrivacyPolicyPage() {
                 <li>
                   IT, hosting and email service providers that support the
                   running of our business;
+                </li>
+                <li>
+                  Google, as the provider of Google Analytics, where you have
+                  accepted analytics cookies;
                 </li>
                 <li>
                   professional advisers, regulators and authorities where

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/LegalPage";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
+import { gaMeasurementId } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
@@ -15,7 +17,7 @@ export default function CookiePolicyPage() {
       title="Cookie Policy"
       path="/cookie-policy"
       intro="This policy explains what cookies are, which ones this website uses, and how you can manage your preferences."
-      lastUpdated="26 August 2026"
+      lastUpdated="17 December 2026"
       sections={[
         {
           heading: "What are cookies?",
@@ -47,6 +49,27 @@ export default function CookiePolicyPage() {
                   preference without them.
                 </li>
                 <li>
+                  <strong>Analytics (only if you accept)</strong> — we use
+                  Google Analytics to understand how visitors find and use
+                  this website, so that we can improve it. If you choose
+                  Accept in the cookie banner, Google Analytics sets the
+                  cookies <strong>_ga</strong> and{" "}
+                  <strong>_ga_{gaMeasurementId.replace("G-", "")}</strong>,
+                  which last for up to two years and are used to tell
+                  visitors apart. They record information such as the pages
+                  you view, your approximate location, and your device and
+                  browser. If you choose Decline, Google Analytics is not
+                  loaded and these cookies are not set. See{" "}
+                  <a
+                    href="https://policies.google.com/technologies/partner-sites"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    how Google uses this information
+                  </a>
+                  .
+                </li>
+                <li>
                   <strong>Embedded content</strong> — our contact and footer
                   sections embed a Google Map to help you find our premises.
                   When the map loads, Google may set its own cookies. These
@@ -68,12 +91,7 @@ export default function CookiePolicyPage() {
                 store any identifier on your device, and the data is
                 aggregated and anonymous, so they do not require your consent.
               </p>
-              <p>
-                We do not use advertising or cross-site tracking cookies. If
-                we introduce cookie-based analytics in future, this policy and
-                our consent banner will be updated before any such cookies are
-                set.
-              </p>
+              <p>We do not use advertising cookies.</p>
             </>
           ),
         },
@@ -85,7 +103,12 @@ export default function CookiePolicyPage() {
               <ul>
                 <li>
                   use the cookie banner shown on your first visit to accept or
-                  decline non-essential cookies;
+                  decline analytics cookies;
+                </li>
+                <li>
+                  change your mind at any time with the button below, which
+                  shows the banner again. If you then decline, Google
+                  Analytics is switched off and its cookies are removed;
                 </li>
                 <li>
                   delete or block cookies through your browser settings — see
@@ -96,6 +119,9 @@ export default function CookiePolicyPage() {
                   consent choice, which will cause the banner to appear again.
                 </li>
               </ul>
+              <p>
+                <CookieSettingsButton />
+              </p>
               <p>
                 Please note that blocking all cookies may affect the
                 functionality of embedded content such as maps.

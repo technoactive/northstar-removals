@@ -1,6 +1,12 @@
 /** Canonical origin. The www host 308-redirects here on Vercel. */
 export const siteUrl = "https://northstar-removals.com";
 
+/**
+ * Google Analytics 4 measurement ID (public by design: it is sent to every
+ * visitor who accepts analytics cookies). Loaded by components/GoogleAnalytics.
+ */
+export const gaMeasurementId = "G-L7EFG4M165";
+
 export const site = {
   name: "Northstar Removals",
   legalName: "Northstar Removals & Storage",
